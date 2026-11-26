@@ -1,13 +1,15 @@
 const express = require('express');
+
 const app = express();
 
-// Importa o conjunto de rotas de usuários
-const usuariosRoutes = require('./routes/usuariosRoutes');
+app.use(express.json());
 
-// Todas as rotas desse conjunto começarão com /usuarios
+const usuariosRoutes = require('./Routes/usuariosRoutes');
+const produtosRoutes = require('./Routes/produtosRoutes');
+
 app.use('/usuarios', usuariosRoutes);
+app.use('/produtos', produtosRoutes);
+
 app.listen(3000, () => {
     console.log('Servidor rodando em http://localhost:3000');
 });
-
-//Use npm install express para instalar o pacote express
